@@ -1,0 +1,2456 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Nexora is a web development agency helping small businesses in India build a stronger online presence through thoughtful, responsive websites." />
+  <meta name="theme-color" content="#f6f5f1" />
+  <title>Nexora — We grow your business online</title>
+  <style>
+    :root {
+      --paper: #f6f5f1;
+      --white: #fff;
+      --ink: #161719;
+      --muted: #64666b;
+      --blue: #3249ff;
+      --line: #deded8;
+      --max: 1320px;
+      --pad: clamp(24px, 5vw, 76px)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+      max-width: 100%;
+      overflow-x: hidden;
+      scrollbar-width: none
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: hidden;
+      scrollbar-width: none
+    }
+
+    body.site-loading {
+      overflow: hidden
+    }
+
+    .nexora-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: grid;
+      place-items: center;
+      background: #f6f5f1;
+      transition: opacity .65s ease, visibility .65s ease
+    }
+
+    .nexora-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none
+    }
+
+    .loader-inner {
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+      color: #161719
+    }
+
+    .loader-mark {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border: 1px solid #cfd1d7;
+      border-radius: 50%;
+      animation: loader-spin 1.8s linear infinite
+    }
+
+    .loader-mark:before,
+    .loader-mark:after {
+      content: "";
+      position: absolute;
+      border-radius: 50%
+    }
+
+    .loader-mark:before {
+      inset: 9px;
+      border: 2px solid transparent;
+      border-top-color: #3249ff;
+      border-right-color: #3249ff
+    }
+
+    .loader-mark:after {
+      width: 8px;
+      height: 8px;
+      left: 50%;
+      top: -4px;
+      background: #3249ff;
+      box-shadow: 0 0 18px rgba(50, 73, 255, .55);
+      transform: translateX(-50%)
+    }
+
+    .loader-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .22em
+    }
+
+    .loader-status {
+      min-height: 16px;
+      color: #64666b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    @keyframes loader-spin {
+      to { transform: rotate(360deg) }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-mark {
+        animation-duration: 3.6s
+      }
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      display: none
+    }
+
+    .immersive-lab,
+    .split,
+    .services,
+    #work,
+    #contact,
+    .footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 700px
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #4358ff;
+      outline-offset: 5px
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: auto;
+      padding-inline: var(--pad)
+    }
+
+    .section {
+      padding-block: clamp(70px, 10vw, 136px)
+    }
+
+    .label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border: 1px solid var(--ink);
+      border-radius: 100px;
+      padding: 15px 23px;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 49px;
+      transition: background .2s, color .2s, border .2s
+    }
+
+    .btn:hover {
+      background: var(--ink);
+      color: white
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: white
+    }
+
+    .btn-dark:hover {
+      background: var(--blue);
+      border-color: var(--blue)
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white
+    }
+
+    .btn-blue:hover {
+      background: #2438d8;
+      border-color: #2438d8
+    }
+
+    .arrow {
+      font-size: 19px;
+      line-height: 1
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 245, 241, .96);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav-wrap {
+      height: 83px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px
+    }
+
+    .wordmark {
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: .16em;
+      white-space: nowrap
+    }
+
+    .wordmark span {
+      color: var(--blue)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .nav a:not(.btn):hover {
+      color: var(--blue)
+    }
+
+    .mobile-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      padding: 9px;
+      font-size: 25px
+    }
+
+    .hero {
+      padding-top: clamp(64px, 9vw, 125px);
+      padding-bottom: 44px;
+      position: relative;
+      isolation: isolate;
+      overflow: clip
+    }
+
+    .fox-runner {
+      position: absolute;
+      z-index: -1;
+      top: 18px;
+      right: 0;
+      width: min(72%, 760px);
+      height: 470px;
+      overflow: hidden;
+      opacity: .38;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 62% 68% at 58% 52%, #000 35%, rgba(0, 0, 0, .82) 58%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 62% 68% at 58% 52%, #000 35%, rgba(0, 0, 0, .82) 58%, transparent 82%);
+      mix-blend-mode: multiply
+    }
+
+    .fox-runner video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 58% 48%;
+      filter: saturate(.82) contrast(1.05)
+    }
+
+    .hero-grid,
+    .hero-carousel,
+    .hero-meta {
+      position: relative;
+      z-index: 2
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr .55fr;
+      gap: 36px;
+      align-items: end
+    }
+
+    .hero h1 {
+      font-size: clamp(63px, 8.5vw, 116px);
+      line-height: .96;
+      letter-spacing: -.085em;
+      font-weight: 700;
+      margin: 24px 0 0;
+      max-width: 950px
+    }
+
+    .hero h1 span {
+      color: var(--blue)
+    }
+
+    .hero-side {
+      padding-bottom: 6px
+    }
+
+    .hero-side p {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 25px
+    }
+
+    .hero-side .btn {
+      white-space: nowrap
+    }
+
+    .hero-visual {
+      margin-top: 55px;
+      border-radius: 22px;
+      min-height: 400px;
+      overflow: hidden;
+      background: #3249ff;
+      position: relative;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: .78fr 1.22fr;
+      align-items: center;
+      gap: 25px
+    }
+
+    .visual-copy {
+      color: white;
+      position: relative;
+      z-index: 1;
+      align-self: end;
+      padding-bottom: 16px
+    }
+
+    .visual-copy .small {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #c9ceff
+    }
+
+    .visual-copy p {
+      font-size: clamp(30px, 4vw, 57px);
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+      margin: 16px 0 0
+    }
+
+    .browser {
+      background: #fdfdfd;
+      border-radius: 13px;
+      box-shadow: 0 25px 60px #1423a85e;
+      overflow: hidden;
+      min-width: 0;
+      transform: rotate(-3deg);
+      position: relative
+    }
+
+    .interactive-3d {
+      position: relative;
+      min-width: 0;
+      height: 310px;
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 65% 42%, rgba(194, 202, 255, .34), transparent 22%),
+        linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(18, 31, 160, .14));
+      box-shadow: 0 25px 65px rgba(21, 34, 143, .34);
+      cursor: grab;
+      touch-action: pan-y
+    }
+
+    .interactive-3d:active {
+      cursor: grabbing
+    }
+
+    .interactive-3d canvas {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .three-badge,
+    .three-drag {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      color: white
+    }
+
+    .three-badge {
+      left: 18px;
+      top: 18px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .three-badge:before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: #b8ffcf;
+      box-shadow: 0 0 14px #b8ffcf
+    }
+
+    .three-drag {
+      right: 18px;
+      bottom: 16px;
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .72
+    }
+
+    .browser-bar {
+      height: 34px;
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 14px
+    }
+
+    .browser-bar i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c9c9c9
+    }
+
+    .browser-bar span {
+      margin: auto;
+      font-size: 8px;
+      color: #858585
+    }
+
+    .site-preview {
+      padding: 24px 25px;
+      background: #f4f0e7;
+      color: #222922;
+      min-height: 250px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .site-preview header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .07em
+    }
+
+    .site-preview .mini-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 10px;
+      min-height: 200px
+    }
+
+    .mini-main h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(27px, 3.3vw, 45px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.04em;
+      margin: 10px 0
+    }
+
+    .mini-main p {
+      font-size: 10px;
+      line-height: 1.5;
+      max-width: 165px;
+      color: #666
+    }
+
+    .mini-pill {
+      display: inline-block;
+      font-size: 8px;
+      background: #273a2f;
+      color: white;
+      border-radius: 25px;
+      padding: 8px 12px;
+      margin-top: 8px
+    }
+
+    .mini-art {
+      height: 190px;
+      border-radius: 100% 100% 8px 8px;
+      background: radial-gradient(ellipse at 45% 45%, #d7e2b2 0 13%, transparent 14%), linear-gradient(140deg, #b5c7a0, #516846 65%, #26392e);
+      position: relative;
+      overflow: hidden
+    }
+
+    .mini-art:before,
+    .mini-art:after {
+      content: "";
+      position: absolute;
+      width: 105px;
+      height: 145px;
+      border-radius: 80% 20% 70% 30%;
+      background: #d2dcb6;
+      transform: rotate(-35deg);
+      left: 18%;
+      top: 20%;
+      box-shadow: 60px -30px 0 #8ea77b
+    }
+
+    .mini-art:after {
+      transform: rotate(45deg);
+      background: #53784e;
+      left: 43%;
+      top: 32%;
+      box-shadow: none
+    }
+
+    .visual-orbit {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border: 1px solid #ffffff2e;
+      border-radius: 50%;
+      right: -100px;
+      top: -190px;
+      pointer-events: none
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start
+    }
+
+    .section h2,
+    .contact h2 {
+      font-size: clamp(39px, 5.2vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -.065em;
+      margin: 14px 0 0
+    }
+
+    .about-copy {
+      font-size: clamp(24px, 3vw, 40px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -.045em;
+      margin: 0
+    }
+
+    .about-detail {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 25px 0 0
+    }
+
+    .services {
+      border-block: 1px solid var(--line);
+      background: #fff
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 46px
+    }
+
+    .section-top p {
+      max-width: 370px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line)
+    }
+
+    .service {
+      padding: 34px 32px 40px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      min-height: 195px
+    }
+
+    .service-icon {
+      font-size: 26px;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 20px
+    }
+
+    .service h3 {
+      font-size: 24px;
+      letter-spacing: -.045em;
+      margin: 0 0 11px
+    }
+
+    .service p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 440px
+    }
+
+    .service:last-child {
+      grid-column: 1/-1
+    }
+
+    .packages {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center
+    }
+
+    .packages span {
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .packages strong {
+      font-size: 13px;
+      margin-right: 5px
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px
+    }
+
+    .project {
+      min-width: 0
+    }
+
+    .project-visual {
+      border-radius: 16px;
+      min-height: 325px;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden
+    }
+
+    .project-visual.pink {
+      background: #e7c9c8
+    }
+
+    .project-visual.green {
+      background: #c9d5c2
+    }
+
+    .project-window {
+      width: 100%;
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 15px 30px #0002;
+      transform: rotate(-3deg)
+    }
+
+    .project-window.alt {
+      transform: rotate(3deg)
+    }
+
+    .project-window .browser-bar {
+      height: 26px
+    }
+
+    .sample {
+      min-height: 210px;
+      padding: 21px;
+      background: #fdf4f2;
+      color: #492c36
+    }
+
+    .sample.alt {
+      background: #23352a;
+      color: #f9f2e6
+    }
+
+    .sample header {
+      display: flex;
+      justify-content: space-between;
+      text-transform: uppercase;
+      font-size: 9px;
+      letter-spacing: .13em;
+      font-weight: 700
+    }
+
+    .sample-body {
+      display: grid;
+      grid-template-columns: 1fr .8fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 25px
+    }
+
+    .sample-body strong {
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.3vw, 42px);
+      line-height: 1.02;
+      font-weight: normal;
+      letter-spacing: -.04em
+    }
+
+    .sample-body p {
+      font-size: 10px;
+      line-height: 1.5;
+      opacity: .75
+    }
+
+    .sample-shape {
+      height: 125px;
+      border-radius: 80px 80px 6px 6px;
+      background: radial-gradient(ellipse at 30% 33%, #f8d6d1 0 14%, transparent 15%), radial-gradient(ellipse at 62% 64%, #d78388 0 22%, transparent 23%), linear-gradient(140deg, #a05f6c, #e1a6a6)
+    }
+
+    .sample.alt .sample-shape {
+      border-radius: 50%;
+      background: radial-gradient(circle at 48% 50%, #bc854c 0 8%, #dbb188 9% 16%, #6e3d23 17% 21%, #e5c5a1 22% 35%, #a78362 36% 39%, #ded3b9 40% 58%, transparent 59%), #53664d
+    }
+
+    .project-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: start;
+      margin-top: 17px
+    }
+
+    .project-info h3 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      letter-spacing: -.04em
+    }
+
+    .project-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .concept {
+      font-size: 12px;
+      border: 1px solid var(--line);
+      padding: 7px 11px;
+      border-radius: 100px;
+      white-space: nowrap;
+      color: var(--muted)
+    }
+
+    .contact {
+      background: #17181b;
+      color: white;
+      padding-block: clamp(70px, 9vw, 116px)
+    }
+
+    .contact .label {
+      color: #adafb7
+    }
+
+    .contact .label:before {
+      background: #8a98ff
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 65px;
+      align-items: end
+    }
+
+    .contact h2 {
+      font-size: clamp(49px, 7vw, 96px)
+    }
+
+    .contact p {
+      color: #b9b9c1;
+      line-height: 1.6;
+      font-size: 17px;
+      max-width: 570px
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 0
+    }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid #414247;
+      color: white;
+      padding: 17px 0;
+      background: none;
+      text-align: left;
+      font-size: 19px;
+      font-weight: 600
+    }
+
+    .contact-link:not([href]) {
+      color: #a3a3ad;
+      cursor: default
+    }
+
+    .contact-link[href]:hover {
+      color: #9aa5ff
+    }
+
+    .contact-note {
+      font-size: 12px !important;
+      margin: 15px 0 0 !important
+    }
+
+    .footer {
+      background: #17181b;
+      color: #d5d5dc;
+      border-top: 1px solid #333438;
+      padding: 29px 0
+    }
+
+    .foot-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 12px
+    }
+
+    .footer .wordmark {
+      color: white;
+      font-size: 20px
+    }
+
+    .footer a:hover {
+      color: #a4afff
+    }
+
+    .skip {
+      position: absolute;
+      left: -10000px;
+      top: 0;
+      background: white;
+      padding: 10px;
+      z-index: 99
+    }
+
+    .skip:focus {
+      left: 10px
+    }
+
+    .founder:empty {
+      display: none
+    }
+
+    @media(max-width:900px) {
+      .nav {
+        gap: 17px
+      }
+
+      .nav .btn {
+        padding: 12px 16px
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero-side {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        justify-content: space-between
+      }
+
+      .hero-side p {
+        max-width: 490px;
+        margin: 0
+      }
+
+      .hero-visual {
+        min-height: 325px;
+        padding: 30px
+      }
+
+      .split {
+        gap: 32px
+      }
+
+      .project-visual {
+        min-height: 265px;
+        padding: 22px
+      }
+
+      .contact-grid {
+        gap: 35px
+      }
+    }
+
+    @media(max-width:680px) {
+      html {
+        scroll-padding-top: 75px
+      }
+
+      .nav-wrap {
+        height: 67px
+      }
+
+      .wordmark {
+        font-size: 21px
+      }
+
+      .mobile-toggle {
+        display: block
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        padding: 20px var(--pad) 28px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .nav.open {
+        display: flex
+      }
+
+      .nav a:not(.btn) {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .nav .btn {
+        margin-top: 17px
+      }
+
+      .hero {
+        padding-top: 56px;
+        padding-bottom: 30px
+      }
+
+      .hero h1 {
+        font-size: clamp(49px, 13.3vw, 75px);
+        letter-spacing: -.075em
+      }
+
+      .hero-grid {
+        gap: 23px
+      }
+
+      .hero-side {
+        display: block
+      }
+
+      .hero-side p {
+        font-size: 16px;
+        margin: 0 0 20px
+      }
+
+      .hero-visual {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        gap: 26px;
+        margin-top: 36px;
+        padding: 25px 20px 32px;
+        border-radius: 15px
+      }
+
+      .visual-copy {
+        padding: 0
+      }
+
+      .visual-copy p {
+        font-size: 32px;
+        max-width: 310px
+      }
+
+      .site-preview {
+        padding: 17px;
+        min-height: 180px
+      }
+
+      .site-preview .mini-main {
+        min-height: 150px
+      }
+
+      .mini-art {
+        height: 135px
+      }
+
+      .mini-main h2 {
+        font-size: 29px
+      }
+
+      .hero-meta {
+        font-size: 10px;
+        gap: 15px
+      }
+
+      .split,
+      .section-top,
+      .contact-grid {
+        display: block
+      }
+
+      .section-top p {
+        margin-top: 20px
+      }
+
+      .about-copy {
+        margin-top: 25px
+      }
+
+      .service-grid,
+      .work-grid {
+        grid-template-columns: 1fr
+      }
+
+      .service {
+        padding: 28px 23px;
+        min-height: 0
+      }
+
+      .service:last-child {
+        grid-column: auto
+      }
+
+      .work-grid {
+        gap: 33px
+      }
+
+      .project-visual {
+        min-height: 260px
+      }
+
+      .sample-body strong {
+        font-size: 34px
+      }
+
+      .contact-list {
+        margin-top: 30px
+      }
+
+      .foot-wrap {
+        flex-wrap: wrap
+      }
+
+      .foot-wrap .wordmark {
+        width: 100%
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *:before,
+      *:after {
+        transition: none !important
+      }
+    }
+
+    /* Centered hero layout */
+    .hero {
+      padding-top: clamp(76px, 10vw, 138px)
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 26px
+    }
+
+    .hero-label {
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .06em
+    }
+
+    .hero-label::before {
+      display: none
+    }
+
+    .hero h1 {
+      max-width: 1100px;
+      margin: 22px auto 0;
+      font-size: clamp(52px, 9vw, 118px);
+      line-height: 1.01;
+      letter-spacing: -.075em
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 0;
+      max-width: 660px
+    }
+
+    .hero-side p {
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 0;
+      max-width: 660px
+    }
+
+    .hero-visual {
+      margin-top: 62px
+    }
+
+    @media(max-width:680px) {
+      .hero {
+        padding-top: 64px
+      }
+
+      .hero-grid {
+        gap: 20px
+      }
+
+      .hero-label {
+        font-size: 12px;
+        letter-spacing: .045em
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 10.8vw, 70px);
+        margin-top: 19px
+      }
+
+      .hero-side {
+        gap: 20px
+      }
+
+      .hero-side p {
+        font-size: 16px
+      }
+
+      .hero-visual {
+        margin-top: 42px
+      }
+
+      .fox-runner {
+        top: 110px;
+        right: 0;
+        width: 100%;
+        height: 360px;
+        opacity: .22
+      }
+    }
+
+    /* Four manually controlled website concept slides. */
+    .hero-carousel {
+      margin-top: 62px
+    }
+
+    .carousel-window {
+      overflow: hidden;
+      border-radius: 22px;
+      touch-action: pan-y
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform .43s cubic-bezier(.22, .61, .36, 1);
+      will-change: transform
+    }
+
+    .hero-carousel .slide-panel {
+      flex: 0 0 100%;
+      min-width: 0;
+      margin-top: 0;
+      border-radius: 0
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px
+    }
+
+    .carousel-controls p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      font-variant-numeric: tabular-nums
+    }
+
+    .carousel-buttons {
+      display: flex;
+      gap: 10px
+    }
+
+    .carousel-buttons button {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      color: var(--ink);
+      font-size: 23px;
+      line-height: 1
+    }
+
+    .carousel-buttons button:hover {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink)
+    }
+
+    .slide-boutique {
+      background: #a84d62
+    }
+
+    .slide-boutique .small {
+      color: #f8d7df
+    }
+
+    .slide-boutique .site-preview {
+      background: #fff0ef;
+      color: #512833
+    }
+
+    .slide-boutique .mini-pill {
+      background: #a84d62
+    }
+
+    .slide-boutique .mini-art {
+      border-radius: 100px 100px 8px 8px;
+      background: linear-gradient(130deg, #f6c9c3, #b96074)
+    }
+
+    .slide-boutique .mini-art:before {
+      background: #e4a5a9;
+      border-radius: 50%;
+      box-shadow: 50px -30px 0 #f3d1cb
+    }
+
+    .slide-boutique .mini-art:after {
+      background: #9b5062;
+      border-radius: 50%
+    }
+
+    .slide-restaurant {
+      background: #294a3b
+    }
+
+    .slide-restaurant .small {
+      color: #c9e2d2
+    }
+
+    .slide-restaurant .site-preview {
+      background: #f9f3df;
+      color: #2c3a28
+    }
+
+    .slide-restaurant .mini-art {
+      border-radius: 50%;
+      background: radial-gradient(circle at 49% 49%, #8c4a22 0 12%, #cc9559 13% 22%, #e1c8a1 23% 38%, #6d8755 39% 45%, #e9dbc6 46% 63%, #425c39 64%)
+    }
+
+    .slide-restaurant .mini-art:before,
+    .slide-restaurant .mini-art:after {
+      display: none
+    }
+
+    .slide-portfolio {
+      background: #30344e
+    }
+
+    .slide-portfolio .small {
+      color: #d4d8ff
+    }
+
+    .slide-portfolio .site-preview {
+      background: #f2f0fa;
+      color: #26253a
+    }
+
+    .slide-portfolio .mini-pill {
+      background: #30344e
+    }
+
+    .slide-portfolio .mini-art {
+      border-radius: 12px;
+      background: linear-gradient(150deg, #c7c8ff, #7777c0)
+    }
+
+    .slide-portfolio .mini-art:before {
+      border-radius: 20px;
+      background: #262c4d;
+      transform: rotate(18deg);
+      box-shadow: 35px 30px 0 #f5f1e8
+    }
+
+    .slide-portfolio .mini-art:after {
+      border-radius: 25px;
+      background: #a2a1e6;
+      transform: rotate(-25deg);
+      width: 65px;
+      height: 85px;
+      top: 30%;
+      left: 48%
+    }
+
+    .contact-link small {
+      display: block;
+      font-size: 15px;
+      font-weight: 400;
+      color: #b9b9c1;
+      margin-top: 6px;
+      overflow-wrap: anywhere
+    }
+
+    @media(max-width:680px) {
+      .hero-carousel {
+        margin-top: 42px
+      }
+
+      .carousel-window {
+        border-radius: 15px
+      }
+
+      .hero-carousel .slide-panel {
+        min-height: 345px;
+        align-content: center
+      }
+
+      .interactive-3d {
+        height: 250px
+      }
+
+      .carousel-buttons button {
+        width: 44px;
+        height: 44px
+      }
+
+      .contact-link small {
+        font-size: 14px
+      }
+
+      .contact-link>span:first-child {
+        min-width: 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .carousel-track {
+        transition: none
+      }
+    }
+
+    /* Requested monochrome hero and grouped phone contacts. */
+    .hero h1,
+    .hero h1 span {
+      color: #161719
+    }
+
+    .hero-side .btn-dark {
+      background: #161719;
+      border-color: #161719;
+      color: #fff
+    }
+
+    .hero-side .btn-dark:hover {
+      background: #343539;
+      border-color: #343539
+    }
+
+    .phone-group {
+      cursor: default
+    }
+
+    .phone-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 16px;
+      row-gap: 5px;
+      margin-top: 6px
+    }
+
+    .phone-numbers a {
+      font-size: 15px;
+      font-weight: 400;
+      color: #b9b9c1;
+      white-space: nowrap
+    }
+
+    .phone-numbers a:hover {
+      color: white;
+      text-decoration: underline
+    }
+
+    .carousel-window {
+      user-select: none;
+      cursor: grab
+    }
+
+    .carousel-window.dragging {
+      cursor: grabbing
+    }
+
+    .carousel-window.dragging .carousel-track {
+      transition: none
+    }
+
+    .swipe-hint {
+      display: none;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    @media(max-width:680px), (hover:none) and (pointer:coarse) {
+      .carousel-buttons {
+        display: none
+      }
+
+      .swipe-hint {
+        display: block
+      }
+
+      .carousel-controls {
+        margin-top: 12px
+      }
+
+      .phone-numbers a {
+        font-size: 14px
+      }
+    }
+
+    .founder {
+      margin: 27px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: -.025em
+    }
+
+    .founder span {
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      line-height: 1;
+      flex-shrink: 0
+    }
+
+    .brand-lockup .brand-name {
+      color: var(--ink)
+    }
+
+    .brand-lockup .brand-tagline {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .015em;
+      color: var(--muted);
+      line-height: 1.25
+    }
+
+    .hero-byline {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--muted);
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .hero-byline strong {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .hero-byline span::before {
+      content: "·";
+      margin-right: 7px
+    }
+
+    .hero-byline:hover strong {
+      text-decoration: underline
+    }
+
+    @media(max-width:680px) {
+      .brand-lockup {
+        gap: 4px
+      }
+
+      .brand-lockup .brand-tagline {
+        font-size: 10px
+      }
+
+      .hero-byline {
+        font-size: 13px
+      }
+    }
+
+    .contact-person {
+      margin: 18px 0 0;
+      color: white;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4
+    }
+
+    .immersive-lab {
+      background: #101113;
+      color: white;
+      padding-block: clamp(70px, 9vw, 120px)
+    }
+
+    .lab-heading {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: 36px;
+      margin-bottom: 42px
+    }
+
+    .lab-heading .label {
+      color: #aeb1b8
+    }
+
+    .lab-heading .label::before {
+      background: #8a96ff
+    }
+
+    .lab-heading h2 {
+      color: white;
+      margin-bottom: 0
+    }
+
+    .lab-heading p {
+      max-width: 520px;
+      justify-self: end;
+      margin: 0 0 8px;
+      color: #b6bac1;
+      font-size: 18px;
+      line-height: 1.6
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr);
+      gap: 20px
+    }
+
+    .lab-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #34363b;
+      border-radius: 18px;
+      background: #17181b
+    }
+
+    .lab-card-primary {
+      min-height: 620px
+    }
+
+    .lab-card-secondary {
+      min-height: 620px
+    }
+
+    .lab-frame {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      display: block;
+      border: 0;
+      background: #eef0f2
+    }
+
+    .lab-card-header {
+      position: absolute;
+      z-index: 2;
+      left: 18px;
+      right: 18px;
+      top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none
+    }
+
+    .lab-card-header span,
+    .lab-card-header a {
+      border: 1px solid rgba(255, 255, 255, .42);
+      background: rgba(16, 17, 19, .72);
+      color: white;
+      border-radius: 100px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px)
+    }
+
+    .lab-card-header span {
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .lab-card-header a {
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: auto
+    }
+
+    .lab-card-header a:hover {
+      background: var(--blue);
+      border-color: var(--blue)
+    }
+
+    @media (max-width: 980px) {
+      .lab-heading {
+        grid-template-columns: 1fr
+      }
+
+      .lab-heading p {
+        justify-self: start
+      }
+
+      .lab-grid {
+        grid-template-columns: 1fr
+      }
+
+      .lab-card-primary,
+      .lab-card-secondary {
+        min-height: 520px
+      }
+    }
+
+    @media (max-width: 620px) {
+      .lab-card-primary,
+      .lab-card-secondary {
+        min-height: 430px
+      }
+
+      .lab-heading p {
+        font-size: 16px
+      }
+    }
+  </style>
+</head>
+
+<body class="site-loading">
+  <div class="nexora-loader" id="nexora-loader" role="status" aria-live="polite" aria-label="Loading Nexora website">
+    <div class="loader-inner">
+      <div class="loader-mark" aria-hidden="true"></div>
+      <div class="loader-name">NEXORA</div>
+      <div class="loader-status" id="loader-status">Building your digital future</div>
+    </div>
+  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap"><a href="#home" class="wordmark brand-lockup" aria-label="Nexora home"><span
+          class="brand-name">NEXORA</span><span class="brand-tagline">Build your digital future</span></a><button
+        class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">☰</button>
+      <nav id="navigation" class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a
+          href="#services">Services</a><a href="#work">Work</a><a href="#live-lab">Live lab</a><a href="#contact" class="btn btn-dark">Let's talk <span
+            class="arrow" aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" id="home">
+      <div class="fox-runner" aria-hidden="true">
+        <video id="fox-runner-video" muted loop playsinline preload="metadata"
+          poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261107_005547_8a9e6889-76aa-4688-81b5-4452d9afa4ad.png"></video>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <div class="label hero-label">Product and brand design agency</div>
+          <h1>We grow your<br>business <span>online.</span></h1>
+        </div>
+        <div class="hero-side">
+          <p>We build thoughtful, modern websites that help local businesses get noticed, earn trust and connect with
+            more customers.</p><a href="#contact" class="btn btn-dark">Get a free demo <span class="arrow"
+              aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-carousel" id="hero-carousel" role="region" aria-label="Website design concepts"
+        aria-roledescription="carousel">
+        <div class="carousel-window" id="carousel-window">
+          <div class="carousel-track" id="carousel-track">
+            <div class="hero-visual slide-panel" role="group" aria-roledescription="slide" aria-label="1 of 4">
+              <div class="visual-orbit"></div>
+              <div class="visual-copy">
+                <div class="small">Designed around your business</div>
+                <p>Make the right first impression.</p>
+              </div>
+              <div class="interactive-3d" id="interactive-3d" aria-label="Interactive 3D brand sculpture">
+                <canvas id="hero-3d" aria-hidden="true"></canvas>
+                <span class="three-badge">Live 3D experience</span>
+                <span class="three-drag">Drag to explore</span>
+              </div>
+            </div>
+            <div class="hero-visual slide-panel slide-boutique" role="group" aria-roledescription="slide"
+              aria-label="2 of 4" aria-hidden="true">
+              <div class="visual-orbit"></div>
+              <div class="visual-copy">
+                <div class="small">Boutique & beauty</div>
+                <p>Make your brand unforgettable.</p>
+              </div>
+              <div class="browser" aria-hidden="true">
+                <div class="browser-bar"><i></i><i></i><i></i><span>website concept</span></div>
+                <div class="site-preview">
+                  <header><span>STUDIO BLOOM</span><span>Services &nbsp; Booking</span></header>
+                  <div class="mini-main">
+                    <div>
+                      <h2>Beauty in every detail.</h2>
+                      <p>A graceful online experience for beauty businesses.</p><span class="mini-pill">View services
+                        ↗</span>
+                    </div>
+                    <div class="mini-art"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-visual slide-panel slide-restaurant" role="group" aria-roledescription="slide"
+              aria-label="3 of 4" aria-hidden="true">
+              <div class="visual-orbit"></div>
+              <div class="visual-copy">
+                <div class="small">Restaurants & cafés</div>
+                <p>Bring more customers to your table.</p>
+              </div>
+              <div class="browser" aria-hidden="true">
+                <div class="browser-bar"><i></i><i></i><i></i><span>website concept</span></div>
+                <div class="site-preview">
+                  <header><span>THE LOCAL TABLE</span><span>Menu &nbsp; Visit</span></header>
+                  <div class="mini-main">
+                    <div>
+                      <h2>Good food. Good company.</h2>
+                      <p>A welcoming website for your favourite local flavours.</p><span class="mini-pill">Explore menu
+                        ↗</span>
+                    </div>
+                    <div class="mini-art"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-visual slide-panel slide-portfolio" role="group" aria-roledescription="slide"
+              aria-label="4 of 4" aria-hidden="true">
+              <div class="visual-orbit"></div>
+              <div class="visual-copy">
+                <div class="small">Personal & professional portfolios</div>
+                <p>Show the world what you do.</p>
+              </div>
+              <div class="browser" aria-hidden="true">
+                <div class="browser-bar"><i></i><i></i><i></i><span>website concept</span></div>
+                <div class="site-preview">
+                  <header><span>ALEX STUDIO</span><span>Work &nbsp; Contact</span></header>
+                  <div class="mini-main">
+                    <div>
+                      <h2>Ideas made real.</h2>
+                      <p>A bold digital home for independent creators.</p><span class="mini-pill">View work ↗</span>
+                    </div>
+                    <div class="mini-art"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <p id="slide-status" aria-live="polite">1 / 4</p><span class="swipe-hint">Swipe to explore</span>
+          <div class="carousel-buttons"><button type="button" id="prev-slide" aria-label="Previous slide"
+              aria-controls="carousel-track">←</button><button type="button" id="next-slide" aria-label="Next slide"
+              aria-controls="carousel-track">→</button></div>
+        </div>
+      </div>
+      <div class="hero-meta"><span>Web design & development</span><span>Based in India</span></div>
+    </section>
+    <section class="immersive-lab" id="live-lab">
+      <div class="wrap">
+        <div class="lab-heading">
+          <div>
+            <div class="label">Interactive concepts</div>
+            <h2>Made to be experienced.</h2>
+          </div>
+          <p>We combine thoughtful interface design with live 3D, motion and engineering details to make a website feel
+            memorable rather than merely functional.</p>
+        </div>
+        <div class="lab-grid">
+          <article class="lab-card lab-card-primary">
+            <div class="lab-card-header">
+              <span>01 · Glass studio</span>
+              <a href="facet-glass-hero.html" target="_blank" rel="noopener noreferrer">Open experience ↗</a>
+            </div>
+            <iframe class="lab-frame" title="Live Facet glass material experience"
+              data-src="facet-glass-hero.html" loading="lazy"></iframe>
+          </article>
+          <article class="lab-card lab-card-secondary">
+            <div class="lab-card-header">
+              <span>02 · Robotics interface</span>
+              <a href="medusa-jellyfish-hero.html" target="_blank" rel="noopener noreferrer">Open simulator ↗</a>
+            </div>
+            <iframe class="lab-frame" title="Live Medusa robotic jellyfish simulator"
+              data-src="medusa-jellyfish-hero.html" loading="lazy"></iframe>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section split" id="about">
+      <div>
+        <div class="label">About us</div>
+        <h2>Meet Nexora.</h2>
+      </div>
+      <div>
+        <p class="about-copy">Your business deserves a digital presence that feels as professional as the work you do.
+        </p>
+        <p class="about-detail">We're a team building accessible, responsive websites for small businesses across India.
+          We combine clean design with practical development to help you establish a strong online identity.</p>
+      </div>
+    </section>
+    <section class="services section" id="services">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="label">Our services</div>
+            <h2>Digital made simple.</h2>
+          </div>
+          <p>From your first website to an improved online presence, we create solutions built around your business
+            needs.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">▣</div>
+            <h3>Business websites</h3>
+            <p>Professional, mobile-friendly websites that introduce your business, explain what you offer and make it
+              easy for customers to reach you.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">◈</div>
+            <h3>Portfolio websites</h3>
+            <p>Showcase your work, skills or services with a clean personal or professional portfolio.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">✳</div>
+            <h3>Restaurant & boutique websites</h3>
+            <p>Present menus, collections, services and business details in a website tailored to your customers.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">↗</div>
+            <h3>Website redesign</h3>
+            <p>Give an existing website a clearer layout, a fresh visual identity and an easier browsing experience.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">◎</div>
+            <h3>Website maintenance</h3>
+            <p>Keep your website up to date with content changes, improvements and ongoing support.</p>
+          </article>
+        </div>
+        <div class="packages"><strong>Project
+            packages:</strong><span>Basic</span><span>Standard</span><span>Premium</span></div>
+      </div>
+    </section>
+    <section id="work" class="section wrap">
+      <div class="section-top">
+        <div>
+          <div class="label">Portfolio</div>
+          <h2>What we can build.</h2>
+        </div>
+        <p>Illustrative website concepts that show how we approach different types of businesses.</p>
+      </div>
+      <div class="work-grid">
+        <!-- Replace these sample concepts with your real project screenshots and URLs when ready. -->
+        <article class="project">
+          <div class="project-visual pink">
+            <div class="project-window" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <div class="sample">
+                <header><span>STUDIO BLOOM</span><span>Services &nbsp; Book</span></header>
+                <div class="sample-body">
+                  <div><strong>Beauty in every detail.</strong>
+                    <p>Discover a moment made just for you.</p>
+                  </div>
+                  <div class="sample-shape"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Boutique & beauty website</h3>
+              <p>Service menu and enquiries</p>
+            </div><span class="concept">Concept</span>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual green">
+            <div class="project-window alt" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <div class="sample alt">
+                <header><span>THE LOCAL TABLE</span><span>Menu &nbsp; Visit</span></header>
+                <div class="sample-body">
+                  <div><strong>Good food. Good company.</strong>
+                    <p>Find your favourite local flavours.</p>
+                  </div>
+                  <div class="sample-shape"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Restaurant website</h3>
+              <p>Menu, location and customer contact</p>
+            </div><span class="concept">Concept</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="label">Contact us</div>
+          <h2>Let's build<br>something great.</h2>
+          <p>Tell us about your business and request a free website demo. Let's explore what your online presence could
+            look like.</p>
+        </div>
+        <div>
+          <div class="contact-list">
+            <a class="contact-link" id="whatsapp"
+              href="https://wa.me/918416939597?text=Hi%20Nexora%21%20I%20would%20like%20to%20request%20a%20free%20website%20demo."
+              target="_blank" rel="noopener noreferrer"><span>WhatsApp<small>+91 84169 39597</small></span><span
+                aria-hidden="true">↗</span></a>
+            <div class="contact-link phone-group">
+              <div><span>Phone</span>
+                <div class="phone-numbers"><a id="phone" href="tel:+918416939597">+91 84169 39597</a><a id="phone2"
+                    href="tel:+917766060779">+91 77660 60779</a></div>
+              </div><span aria-hidden="true">↗</span>
+            </div>
+            <a class="contact-link" id="email"
+              href="mailto:amankld2586@gmail.com?subject=Free%20website%20demo%20enquiry"><span>Email<small>amankld2586@gmail.com</small></span><span
+                aria-hidden="true">↗</span></a>
+            <p class="contact-person">Aman Yadav</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap foot-wrap"><a href="#home" class="wordmark">NEXORA</a><span>Building your digital
+        future.</span><span>© <span id="year"></span> Nexora</span><a href="#home">Back to top ↑</a></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.querySelector('.mobile-toggle');
+    const nav = document.getElementById('navigation');
+    function closeMenu() { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation'); toggle.textContent = '☰' }
+    toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); toggle.textContent = open ? '×' : '☰' });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu() });
+
+    // Carousel: left and right arrows, keyboard navigation and touch swipe.
+    const carouselTrack = document.getElementById('carousel-track');
+    const carouselWindow = document.getElementById('carousel-window');
+    const slides = Array.from(carouselTrack.querySelectorAll('.slide-panel'));
+    const slideStatus = document.getElementById('slide-status');
+    let currentSlide = 0;
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      carouselTrack.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+      slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== currentSlide)));
+      slideStatus.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      window.dispatchEvent(new Event('nexora-slide-change'));
+    }
+    document.getElementById('prev-slide').addEventListener('click', () => showSlide(currentSlide - 1));
+    document.getElementById('next-slide').addEventListener('click', () => showSlide(currentSlide + 1));
+    document.getElementById('hero-carousel').addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); showSlide(currentSlide + (event.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    let activePointer = null, startX = 0, startY = 0, gesture = null;
+    carouselWindow.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      activePointer = event.pointerId; startX = event.clientX; startY = event.clientY; gesture = null;
+      carouselWindow.setPointerCapture(event.pointerId);
+    });
+    carouselWindow.addEventListener('pointermove', event => {
+      if (event.pointerId !== activePointer) return;
+      const dx = event.clientX - startX, dy = event.clientY - startY;
+      if (gesture === null && Math.max(Math.abs(dx), Math.abs(dy)) > 8) gesture = Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical';
+      if (gesture === 'horizontal') {
+        carouselWindow.classList.add('dragging');
+        const limited = Math.max(-carouselWindow.clientWidth, Math.min(carouselWindow.clientWidth, dx));
+        carouselTrack.style.transform = 'translateX(calc(-' + (currentSlide * 100) + '% + ' + limited + 'px))';
+      }
+    });
+    function endDrag(event, cancelled = false) {
+      if (event.pointerId !== activePointer) return;
+      const dx = event.clientX - startX;
+      const shouldChange = !cancelled && gesture === 'horizontal' && Math.abs(dx) > Math.min(75, carouselWindow.clientWidth * .18);
+      activePointer = null; gesture = null; carouselWindow.classList.remove('dragging');
+      showSlide(currentSlide + (shouldChange ? (dx < 0 ? 1 : -1) : 0));
+    }
+    carouselWindow.addEventListener('pointerup', event => endDrag(event));
+    carouselWindow.addEventListener('pointercancel', event => endDrag(event, true));
+    carouselWindow.addEventListener('lostpointercapture', event => endDrag(event, true));
+
+    document.querySelectorAll('.lab-frame[data-src]').forEach(frame => {
+      const frameObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          if (!frame.hasAttribute('src') && frame.dataset.src) frame.src = frame.dataset.src;
+          frameObserver.disconnect();
+        });
+      }, { rootMargin: '100px' });
+      frameObserver.observe(frame);
+    });
+
+    const foxVideo = document.getElementById('fox-runner-video');
+    if (foxVideo) {
+      const foxUrl = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261107_145142_a39216fc-13cf-4ce3-baf8-d9bdbfd5f955.mp4';
+      const loaderStatus = document.getElementById('loader-status');
+      const loaderMessages = [
+        'Building your digital future',
+        'Creating a stronger online presence',
+        'Turning ideas into memorable experiences'
+      ];
+      let loaderMessageIndex = 0;
+      const loaderTextTimer = setInterval(() => {
+        loaderMessageIndex = (loaderMessageIndex + 1) % loaderMessages.length;
+        if (loaderStatus) loaderStatus.textContent = loaderMessages[loaderMessageIndex];
+      }, 1100);
+      let foxObjectUrl = null;
+      const foxReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const updateFoxPlayback = () => {
+        if (foxReducedMotion.matches || document.hidden) {
+          foxVideo.pause();
+        } else {
+          foxVideo.play().catch(() => {});
+        }
+      };
+      foxReducedMotion.addEventListener?.('change', updateFoxPlayback);
+      document.addEventListener('visibilitychange', updateFoxPlayback);
+
+      const foxReady = new Promise(resolve => {
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          resolve();
+        };
+        foxVideo.addEventListener('canplaythrough', done, { once: true });
+        foxVideo.addEventListener('error', done, { once: true });
+        setTimeout(done, 8000);
+      });
+
+      const loadFox = async () => {
+        try {
+          let response = null;
+          if ('caches' in window) {
+            const cache = await caches.open('nexora-media-v1');
+            response = await cache.match(foxUrl);
+            if (!response) {
+              const networkResponse = await fetch(foxUrl, { mode: 'cors', cache: 'force-cache' });
+              if (networkResponse.ok) {
+                await cache.put(foxUrl, networkResponse.clone());
+                response = networkResponse;
+              }
+            }
+          } else {
+            const networkResponse = await fetch(foxUrl, { mode: 'cors', cache: 'force-cache' });
+            if (networkResponse.ok) response = networkResponse;
+          }
+          if (response) {
+            const blob = await response.blob();
+            foxObjectUrl = URL.createObjectURL(blob);
+            foxVideo.src = foxObjectUrl;
+            foxVideo.preload = 'auto';
+            foxVideo.load();
+          } else {
+            foxVideo.src = foxUrl;
+            foxVideo.load();
+          }
+        } catch (error) {
+          foxVideo.src = foxUrl;
+          foxVideo.load();
+        }
+      };
+
+      foxVideo.pause();
+      const foxObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) updateFoxPlayback();
+          else foxVideo.pause();
+        });
+      }, { rootMargin: '150px' });
+      foxObserver.observe(foxVideo);
+
+      const pageReady = new Promise(resolve => {
+        if (document.readyState === 'complete') resolve();
+        else window.addEventListener('load', resolve, { once: true });
+      });
+
+      Promise.all([loadFox(), pageReady, foxReady]).then(() => {
+        setTimeout(() => {
+          clearInterval(loaderTextTimer);
+          if (loaderStatus) loaderStatus.textContent = 'Opening Nexora';
+          document.body.classList.remove('site-loading');
+          const loader = document.getElementById('nexora-loader');
+          loader?.classList.add('is-hidden');
+          setTimeout(() => loader?.remove(), 700);
+          updateFoxPlayback();
+        }, 350);
+      });
+    }
+
+    // Interactive 3D Nexora brand sculpture on the homepage.
+    const heroStage = document.getElementById('interactive-3d');
+    const heroCanvas = document.getElementById('hero-3d');
+
+    if (heroStage && heroCanvas) {
+      let threeActive = false;
+      let threeStarted = false;
+      let restartHero3d = () => {};
+      const heroObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const slideVisible = !slides[0].hasAttribute('aria-hidden');
+          threeActive = entry.isIntersecting && slideVisible && !document.hidden;
+          if (threeActive) restartHero3d();
+        });
+      }, { rootMargin: '100px' });
+      heroObserver.observe(heroStage);
+      heroStage.addEventListener('pointerenter', () => {
+        threeActive = true;
+        startHero3d();
+      }, { passive: true });
+      heroStage.addEventListener('pointerdown', () => {
+        threeActive = true;
+        startHero3d();
+      }, { passive: true });
+
+      const updateHeroActivity = () => {
+        const visible = heroStage.getBoundingClientRect();
+        const slideVisible = !slides[0].hasAttribute('aria-hidden');
+        threeActive = visible.bottom > 0 && visible.top < innerHeight && slideVisible && !document.hidden;
+        if (threeActive) restartHero3d();
+      };
+      window.addEventListener('nexora-slide-change', updateHeroActivity);
+      document.addEventListener('visibilitychange', updateHeroActivity);
+
+      async function startHero3d() {
+        if (threeStarted) return;
+        threeStarted = true;
+      try {
+        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+        camera.position.set(0, 0, 7.2);
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas: heroCanvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+
+        const sculpture = new THREE.Group();
+        scene.add(sculpture);
+
+        const core = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.55, 2),
+          new THREE.MeshPhysicalMaterial({
+            color: 0xaeb6ff,
+            metalness: .12,
+            roughness: .12,
+            transmission: .72,
+            thickness: 1.4,
+            ior: 1.38,
+            clearcoat: 1,
+            clearcoatRoughness: .08,
+            transparent: true,
+            opacity: .96
+          })
+        );
+        sculpture.add(core);
+
+        const inner = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(.86, 1),
+          new THREE.MeshStandardMaterial({
+            color: 0x1829cc,
+            emissive: 0x091568,
+            emissiveIntensity: .55,
+            metalness: .35,
+            roughness: .18,
+            wireframe: true
+          })
+        );
+        sculpture.add(inner);
+
+        const ringMaterial = new THREE.MeshStandardMaterial({
+          color: 0xf2f4ff,
+          metalness: .75,
+          roughness: .22,
+          emissive: 0x3549ff,
+          emissiveIntensity: .12
+        });
+
+        for (let i = 0; i < 3; i++) {
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(2.15 + i * .18, .018, 12, 100),
+            ringMaterial
+          );
+          ring.rotation.set(.55 + i * .72, .18 + i * .55, i * .3);
+          ring.userData.speed = (i % 2 ? -1 : 1) * (.08 + i * .025);
+          sculpture.add(ring);
+        }
+
+        const particleGeometry = new THREE.BufferGeometry();
+        const particlePositions = [];
+        for (let i = 0; i < 90; i++) {
+          const radius = 2.5 + Math.random() * 2.2;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          particlePositions.push(
+            radius * Math.sin(phi) * Math.cos(theta),
+            radius * Math.sin(phi) * Math.sin(theta),
+            radius * Math.cos(phi)
+          );
+        }
+        particleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(particlePositions, 3));
+        const particles = new THREE.Points(
+          particleGeometry,
+          new THREE.PointsMaterial({
+            color: 0xdce1ff,
+            size: .025,
+            transparent: true,
+            opacity: .72,
+            sizeAttenuation: true
+          })
+        );
+        scene.add(particles);
+
+        scene.add(new THREE.HemisphereLight(0xdfe5ff, 0x1827a8, 2.2));
+        const key = new THREE.DirectionalLight(0xffffff, 4);
+        key.position.set(4, 5, 7);
+        scene.add(key);
+        const rim = new THREE.PointLight(0x91a1ff, 20, 12);
+        rim.position.set(-4, -2, 3);
+        scene.add(rim);
+
+        let pointerX = 0;
+        let pointerY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        let dragging = false;
+        let dragStartX = 0;
+        let dragRotation = 0;
+
+        heroStage.addEventListener('pointermove', event => {
+          event.stopPropagation();
+          const rect = heroStage.getBoundingClientRect();
+          const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+          if (dragging) {
+            targetX = dragRotation + (event.clientX - dragStartX) * .008;
+          } else {
+            pointerX = nx;
+            pointerY = ny;
+          }
+        });
+
+        heroStage.addEventListener('pointerdown', event => {
+          event.stopPropagation();
+          dragging = true;
+          dragStartX = event.clientX;
+          dragRotation = targetX;
+          heroStage.setPointerCapture(event.pointerId);
+        });
+
+        const end3dDrag = event => {
+          event.stopPropagation();
+          dragging = false;
+          if (heroStage.hasPointerCapture(event.pointerId)) heroStage.releasePointerCapture(event.pointerId);
+        };
+        heroStage.addEventListener('pointerup', end3dDrag);
+        heroStage.addEventListener('pointercancel', end3dDrag);
+
+        const resize3d = () => {
+          const width = heroStage.clientWidth;
+          const height = heroStage.clientHeight;
+          if (!width || !height) return;
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+        };
+        new ResizeObserver(resize3d).observe(heroStage);
+        resize3d();
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const clock = new THREE.Clock();
+        let threeFrame = 0;
+        let lastFrameTime = 0;
+
+        function animate3d() {
+          threeFrame = 0;
+          if (!threeActive) return;
+          const now = performance.now();
+          if (now - lastFrameTime < 33) {
+            threeFrame = requestAnimationFrame(animate3d);
+            return;
+          }
+          lastFrameTime = now;
+          const time = clock.getElapsedTime();
+          const motion = reducedMotion ? .08 : 1;
+          if (!dragging) targetX += (pointerX * .28 - targetX) * .035;
+          targetY += (-pointerY * .18 - targetY) * .035;
+
+          sculpture.rotation.y = targetX + time * .09 * motion;
+          sculpture.rotation.x = targetY + Math.sin(time * .35) * .06 * motion;
+          core.rotation.y = -time * .18 * motion;
+          inner.rotation.x = time * .14 * motion;
+          inner.rotation.z = -time * .1 * motion;
+          particles.rotation.y = time * .018 * motion;
+
+          sculpture.children.forEach(child => {
+            if (child.userData.speed) child.rotation.z += child.userData.speed * motion * .01;
+          });
+
+          const breathe = 1 + (reducedMotion ? 0 : Math.sin(time * 1.15) * .018);
+          sculpture.scale.setScalar(breathe);
+          renderer.render(scene, camera);
+          threeFrame = requestAnimationFrame(animate3d);
+        }
+        restartHero3d = () => {
+          if (!threeFrame) threeFrame = requestAnimationFrame(animate3d);
+        };
+        restartHero3d();
+      } catch (error) {
+        heroCanvas.style.display = 'none';
+        heroStage.style.background = 'radial-gradient(circle at 65% 45%, #aab4ff 0 8%, #586bff 9% 20%, #3249ff 21%)';
+      }
+      }
+    }
+
+    showSlide(0);
+  </script>
+</body>
+
+</html>
